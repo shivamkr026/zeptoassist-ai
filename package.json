@@ -1,0 +1,14 @@
+{
+  "name": "zeptoassist-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Concept prototype: an AI support agent for quick-commerce order problems",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test",
+    "eval": "node scripts/eval.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "@netlify/blobs": "^11.1.15" }
+}

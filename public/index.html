@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeptoAssist AI: support agent prototype</title>
+<meta name="description" content="A working concept prototype by Shivam Kumar. AI reads an order complaint in English, Hinglish or Hindi. Fixed rules decide the refund.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/">ZeptoAssist AI</a>
+  <nav aria-label="Pages"><a href="/" aria-current="page">Try it</a><a href="/results.html">Test report</a></nav>
+</div></header>
+<div class="notice"><p>Student concept by Shivam Kumar. Not affiliated with Zepto. All orders and policies are samples and no real money moves.</p></div>
+<div class="warn" id="warn" role="status" hidden><p></p></div>
+<main>
+  <div class="intro">
+    <h1>Tell it what went wrong with your order</h1>
+    <p>The AI only reads the complaint. Fixed rules decide the refund, and the slip shows every check. Hard cases go to a person.</p>
+  </div>
+  <div class="bench" id="bench" data-view="chat">
+    <section class="cases" aria-labelledby="cases-h"><h2 id="cases-h">Try a situation</h2><ul id="cases"></ul></section>
+    <div class="views" id="views">
+      <button type="button" data-view="chat" aria-pressed="true">Chat</button>
+      <button type="button" data-view="slip" aria-pressed="false">Decision slip</button>
+      <button type="button" data-view="desk" aria-pressed="false">Agent desk<span class="count" data-count hidden></span></button>
+    </div>
+    <section class="chat" aria-label="Customer chat">
+      <div class="chat-head">
+        <div><strong>ZeptoAssist AI</strong><small id="who">Automated assistant</small></div>
+        <button type="button" class="btn small" id="person">Talk to a person</button>
+        <div class="pick-order"><label for="order">Order</label><select id="order"></select></div>
+        <details class="items"><summary id="items-h"></summary><table><tbody id="items"></tbody></table></details>
+      </div>
+      <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
+      <form class="write" id="form">
+        <textarea id="text" maxlength="400" rows="1" aria-label="Your message" placeholder="What went wrong?"></textarea>
+        <button class="btn main" id="send">Send</button>
+        <p class="err" id="err" role="alert" hidden></p>
+      </form>
+    </section>
+    <section class="side">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-view="slip" aria-selected="true" aria-controls="slip">Decision slip</button>
+        <button type="button" role="tab" data-view="desk" aria-selected="false" aria-controls="desk">Agent desk<span class="count" data-count hidden></span></button>
+      </div>
+      <div id="slip" role="tabpanel"></div>
+      <div id="desk" role="tabpanel" hidden></div>
+    </section>
+  </div>
+</main>
+<footer class="foot"><p>Messages are read by Google Gemini on its free plan, and Google may use them to improve its products. Phone numbers, emails and card numbers are removed first, but please do not type real personal details. Chats are deleted after about a day. <button type="button" class="btn small plain" id="reset">Delete this chat and start again</button></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
