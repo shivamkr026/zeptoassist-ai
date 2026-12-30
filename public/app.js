@@ -114,6 +114,7 @@ function drawDesk() {
   box.replaceChildren(...list.map(t => {
     const o = orders.find(x => x.id === t.orderId);
     const title = el('h3', {}, REASONS[t.reason] || 'Needs a person');
+    const stop = t.checks.find(c => c.result === 'stop') ?? t.checks.at(-1);
     if (!t.open) return el('article', { class: 'ticket shut' }, title, el('p', { class: 'meta' }, `${t.id}, order ${t.orderId}. ${{ refund: 'You refunded it.', replacement: 'You sent a replacement.', closed: 'You closed it without a refund.', restarted: 'The sample order was started again.' }[t.result]}`));
     const pick = o.items.map(i => el('label', {}, el('input', { type: 'checkbox', value: i.id, checked: t.items.includes(i.id) }), `${i.name}, ₹${i.price}`));
     const chosen = () => pick.map(l => l.firstChild).filter(i => i.checked).map(i => i.value);
@@ -122,7 +123,7 @@ function drawDesk() {
     const send = e => { e.preventDefault(); const v = reply.value.trim(); if (v) { reply.blur(); go('reply', { text: v }); } };
     return el('article', { class: 'ticket' }, title, el('p', { class: 'meta' }, `${t.id}, order ${t.orderId}. ${t.desk.team}, target: ${t.desk.target}.`),
       el('blockquote', {}, t.customerText),
-      el('dl', {}, ...[['Problem', t.problem], ['AI was sure', t.confidence != null && Math.round(t.confidence * 100) + '%'], ['Stopped by', t.checks.at(-1).label + ': ' + t.checks.at(-1).detail],
+      el('dl', {}, ...[['Problem', t.problem], ['AI was sure', t.confidence != null && Math.round(t.confidence * 100) + '%'], ['Stopped by', stop.label + ': ' + stop.detail],
         ['Refund history', `${o.refundsLast30Days} in 30 days`]].filter(x => x[1]).flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)])),
       o.status === 'delivered' && el('fieldset', {}, el('legend', {}, 'Items'), ...pick),
       el('div', { class: 'row' },
